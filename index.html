@@ -318,8 +318,8 @@ function render(){
 
   document.getElementById('me_amt').textContent=fmt(meE)+' ج';
   document.getElementById('me_meta').textContent=me.u+' يونت · '+hrs(me.s)+' ساعة';
-  document.getElementById('pa_amt').textContent=fmt(paE)+' ج';
-  document.getElementById('pa_meta').textContent=pa.u+' يونت · '+hrs(pa.s)+' ساعة';
+  document.getElementById('pa_amt').textContent=fmt(paE*state.share/100)+' ج';
+  document.getElementById('pa_meta').textContent=pa.u+' يونت · '+hrs(pa.s)+' ساعة · من '+fmt(paE)+' ج';
 
   document.getElementById('pa_share').textContent=fmt(paShare)+' ج';
   document.getElementById('me_net').textContent=fmt(meE+(paE-paShare))+' ج';
