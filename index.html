@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>اليونتس</title>
+<style>
+:root{
+ --bg:#0b1118; --panel:#141e29; --panel2:#1a2735; --line:#22303f;
+ --txt:#eaf1f8; --muted:#7f93a8; --green:#31d07d; --blue:#4aa8ff; --gold:#ffcf5c; --red:#ff6b6b;
+ --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);
+ font-family:-apple-system,"Segoe UI",Tahoma,system-ui,sans-serif}
+body{padding:16px 14px 90px;max-width:520px;margin:0 auto}
+h1{font-size:19px;margin:4px 0 2px;font-weight:700;letter-spacing:.2px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+.hero{background:linear-gradient(160deg,#16283a,#101a24);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.hero .lbl{font-size:12px;color:var(--muted)}
+.hero .big{font-size:32px;font-weight:800;margin:6px 0 2px;letter-spacing:-.5px}
+.hero .big span{font-size:16px;font-weight:600;color:var(--muted)}
+.hero .row{display:flex;gap:10px;margin-top:14px}
+.pill{flex:1;background:#0e1720;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pill .k{font-size:11px;color:var(--muted)}
+.pill .v{font-size:15px;font-weight:700;margin-top:3px}
+
+.split{display:flex;gap:12px;margin-bottom:14px}
+.person{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.person .name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.person .amt{font-size:19px;font-weight:800;margin:8px 0 2px}
+.person .meta{font-size:11px;color:var(--muted)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;margin:0 0 12px;color:var(--muted);font-weight:600}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:13px;border-radius:13px;border:1px solid var(--line);background:#0d1621;color:var(--txt);font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:#31506e}
+.f2{display:flex;gap:10px}.f2>div{flex:1}
+.seg{display:flex;gap:8px;margin-bottom:6px}
+.seg button{flex:1;padding:12px;border-radius:13px;border:1px solid var(--line);background:#0d1621;color:var(--muted);font-size:14px;font-weight:700;font-family:inherit}
+.seg button.on{background:rgba(49,208,125,.14);border-color:rgba(49,208,125,.5);color:var(--green)}
+.seg button.on.pa{background:rgba(74,168,255,.14);border-color:rgba(74,168,255,.5);color:var(--blue)}
+.primary{width:100%;padding:15px;border:none;border-radius:15px;background:var(--green);color:#06170e;font-size:16px;font-weight:800;margin-top:14px;font-family:inherit}
+
+.day{font-size:11px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.entry{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.entry .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--green)}
+.entry.pa .bar{background:var(--blue)}
+.entry .body{flex:1;min-width:0}
+.entry .t1{font-size:14px;font-weight:700}
+.entry .t2{font-size:11px;color:var(--muted);margin-top:2px}
+.entry .acts{display:flex;gap:6px}
+.entry .acts button{border:none;background:#233243;color:#b9cbdd;font-size:12px;padding:7px 10px;border-radius:10px;font-family:inherit}
+.entry .acts button.d{background:#2b1d1d;color:#ff9b9b}
+.empty{font-size:12px;color:var(--muted);text-align:center;padding:18px 0}
+.rates{display:flex;gap:10px}
+.rates>div{flex:1}
+.td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.td:last-child{border-bottom:none}
+.td .k{font-size:13px;color:var(--muted);flex:0 0 auto}
+.td .v{font-size:15px;font-weight:700;unicode-bidi:plaintext;text-align:left;color:var(--green)}
+.td .v.gold{color:var(--gold)}
+.td:nth-child(3) .v{color:var(--blue)}
+.note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+details>summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--txt)}
+details>summary::-webkit-details-marker{display:none}
+details>summary .chev{width:9px;height:9px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .22s ease;margin-left:2px}
+details[open]>summary .chev{transform:rotate(135deg)}
+details>summary .tag{font-size:11px;color:var(--muted);font-weight:500;margin-right:auto;padding-right:10px}
+.dbody{padding:0 16px 16px}
+.copy{width:100%;padding:13px;border:none;border-radius:13px;background:#22313f;color:#cfe0f0;font-size:14px;font-weight:700;margin-top:12px;font-family:inherit}
+.settle{display:flex;justify-content:space-between;align-items:center;background:#101a24;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px}
+.settle .t{font-size:12px;color:var(--muted)}
+.settle .v{font-size:16px;font-weight:800;color:var(--gold)}
+</style>
+</head>
+<body>
+<h1>اليونتس</h1>
+<div class="sub" id="sub">—</div>
+
+<div class="hero">
+  <div class="lbl">إجمالي الفلوس</div>
+  <div class="big" id="total">0 <span>ج</span></div>
+  <div class="row">
+    <div class="pill"><div class="k">ساعات صوت</div><div class="v" id="hours">0</div></div>
+    <div class="pill"><div class="k">يونتس</div><div class="v" id="units">0</div></div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="person">
+    <div class="name"><span class="dot" style="background:var(--green)"></span>أنا</div>
+    <div class="amt" id="me_amt">0 ج</div>
+    <div class="meta" id="me_meta">0 يونت · 0 ساعة</div>
+  </div>
+  <div class="person">
+    <div class="name"><span class="dot" style="background:var(--blue)"></span>الشريك</div>
+    <div class="amt" id="pa_amt">0 ج</div>
+    <div class="meta" id="pa_meta">0 يونت · 0 ساعة</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>النهاردة</h2>
+  <div class="td"><span class="k">أنا</span><span class="v" id="td_me">0 يونت · 0 ج</span></div>
+  <div class="td"><span class="k">الشريك</span><span class="v" id="td_pa">0 يونت · 0 ج</span></div>
+  <div class="td last"><span class="k">إجمالي النهاردة</span><span class="v gold" id="td_all">0 ج</span></div>
+</div>
+
+<div class="card">
+  <h2>تسجيل يونت</h2>
+  <div class="seg">
+    <button id="b_me" class="on" onclick="setWho('me')">أنا</button>
+    <button id="b_pa" class="pa" onclick="setWho('pa')">الشريك</button>
+  </div>
+  <div class="f2">
+    <div><label>عدد اليونتس</label><input id="u" type="number" inputmode="numeric" placeholder="1"></div>
+    <div><label>ثواني الصوت</label><input id="s" type="number" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <button class="primary" onclick="add()">سجّل</button>
+</div>
+
+<div class="card">
+  <h2>تحديث بالرقم الكلي للحساب</h2>
+  <div class="seg">
+    <button id="q_me" class="on" onclick="setQWho('me')">أنا</button>
+    <button id="q_pa" class="pa" onclick="setQWho('pa')">الشريك</button>
+  </div>
+  <div class="f2">
+    <div><label>إجمالي اليونتس في الحساب</label><input id="tu" type="number" inputmode="numeric" placeholder="0"></div>
+    <div><label>إجمالي الثواني في الحساب</label><input id="ts" type="number" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <button class="primary" onclick="updateFromTotal()">احسب الجديد وسجّله</button>
+  <div class="note" id="qmsg" style="display:none"></div>
+  <div class="note" id="lastHint"></div>
+</div>
+
+<details id="logCard">
+  <summary><span>السجل</span><span class="tag" id="logSum">مفيش يونتس</span><span class="chev"></span></summary>
+  <div class="dbody"><div id="list"></div></div>
+</details>
+
+<div class="card">
+  <div class="settle" style="margin-top:0">
+    <div><div class="t">نصيب الشريك</div><div class="v" id="pa_share">0 ج</div></div>
+    <div><div class="t">ليك انت</div><div class="v" id="me_net">0 ج</div></div>
+  </div>
+  <button class="copy" onclick="copySummary()">انسخ ملخص</button>
+</div>
+
+<details>
+  <summary><span>الإعدادات</span><span class="chev"></span></summary>
+  <div class="dbody">
+    <div class="rates">
+      <div><label>دولار / ساعة صوت</label><input id="rate" type="number" inputmode="decimal" value="45.5" onchange="saveRates()"></div>
+      <div><label>سعر الدولار</label><input id="fx" type="number" inputmode="decimal" value="54.25" onchange="saveRates()"></div>
+    </div>
+    <label>نسبة الشريك من شغله %</label>
+    <input id="share" type="number" inputmode="numeric" value="50" onchange="saveRates()">
+    <div class="note" id="note"></div>
+    <label>رصيد البداية — يونتس</label>
+    <input id="base_u" type="number" inputmode="numeric" placeholder="0">
+    <label>رصيد البداية — ثواني</label>
+    <input id="base_s" type="number" inputmode="numeric" placeholder="0">
+    <button class="copy" onclick="setBaseline()">احفظ رصيد البداية</button>
+    <button class="copy" onclick="resetTotals()">مسح السجل كله</button>
+  </div>
+</details>
+
+<script>
+var KEY='units-app-v1';
+var state={entries:[],rate:45.5,fx:54.25,share:50,who:'me',editing:null,last:{me:{u:0,s:0},pa:{u:0,s:0}}};
+
+function load(){
+  try{var r=localStorage.getItem(KEY); if(r) state=Object.assign(state,JSON.parse(r));}catch(e){}
+  if(!state.last)state.last={me:{u:0,s:0},pa:{u:0,s:0}};
+  document.getElementById('rate').value=state.rate;
+  document.getElementById('fx').value=state.fx;
+  document.getElementById('share').value=state.share;
+  setWho(state.who||'me');
+  setQWho(state.qwho||'me');
+  fillBaseline();
+}
+function saveRates(){
+  state.rate=parseFloat(document.getElementById('rate').value)||45.5;
+  state.fx=parseFloat(document.getElementById('fx').value)||54.25;
+  state.share=parseFloat(document.getElementById('share').value)||50;
+  persist();render();
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+function setWho(w){
+  state.who=w;persist();
+  var bm=document.getElementById('b_me'),bp=document.getElementById('b_pa');
+  bm.className=(w==='me')?'on':'';
+  bp.className=(w==='pa')?'on pa':'pa';
+}
+function setQWho(w){
+  state.qwho=w;persist();
+  var a=document.getElementById('q_me'),b=document.getElementById('q_pa');
+  a.className=(w==='me')?'on':''; b.className=(w==='pa')?'on pa':'pa';
+  showLast();
+}
+function sumOf(w){
+  var o={u:0,s:0};
+  state.entries.forEach(function(e){if(e.who===w){o.u+=e.u;o.s+=e.s;}});
+  return o;
+}
+function sumAll(){
+  var o={u:0,s:0};
+  state.entries.forEach(function(e){o.u+=e.u;o.s+=e.s;});
+  return o;
+}
+function showLast(){
+  var l=sumAll();
+  document.getElementById('lastHint').textContent='المسجل حاليًا في الحساب (الاتنين مع بعض): '+l.u+' يونت · '+Math.round(l.s)+' ثانية';
+}
+function msg(t,ok){
+  var el=document.getElementById('qmsg');
+  el.textContent=t;
+  el.style.color=ok?'var(--green)':'var(--red)';
+  el.style.display='block';
+}
+function updateFromTotal(){
+  var w=state.qwho||'me';
+  var rawU=document.getElementById('tu').value.trim();
+  var rawS=document.getElementById('ts').value.trim();
+  if(rawU===''&&rawS===''){msg('اكتب إجمالي اليونتس أو إجمالي الثواني',false);return;}
+  var l=sumAll();
+  var tu=(rawU==='')?l.u:parseFloat(rawU);
+  var ts=(rawS==='')?l.s:parseFloat(rawS);
+  if(isNaN(tu)||isNaN(ts)){msg('الرقم مش مظبوط',false);return;}
+  var du=tu-l.u, ds=ts-l.s;
+  if(du<0||ds<0){msg('الرقم أقل من المسجل ('+l.u+' يونت / '+Math.round(l.s)+' ثانية). لو ده رقم جديد من الأول، امسح السجل من فوق.',false);return;}
+  if(du<=0&&ds<=0){msg('مفيش جديد',false);return;}
+  state.entries.push({who:w,u:du,s:ds,t:Date.now()});
+  persist();
+  document.getElementById('tu').value='';document.getElementById('ts').value='';
+  showLast();render();
+  msg('اتسجل: '+du+' يونت و'+ds+' ثانية',true);
+}
+function setBaseline(){
+  var bu=parseFloat(document.getElementById('base_u').value)||0;
+  var bs=parseFloat(document.getElementById('base_s').value)||0;
+  state.entries=state.entries.filter(function(e){return !e.base;});
+  if(bu>0||bs>0)state.entries.unshift({who:'me',u:bu,s:bs,t:Date.now(),base:true});
+  state.editing=null;persist();render();showLast();
+}
+function fillBaseline(){
+  var b=null;
+  state.entries.forEach(function(e){if(e.base)b=e;});
+  document.getElementById('base_u').value=b?b.u:'';
+  document.getElementById('base_s').value=b?b.s:'';
+}
+function resetTotals(){if(!confirm('مسح كل السجل؟'))return;state.entries=[];state.editing=null;persist();render();showLast();}
+function num(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+function add(){
+  var e={who:state.who,u:num('u'),s:num('s'),t:Date.now()};
+  if(e.u<=0&&e.s<=0){alert('اكتب عدد اليونتس أو الثواني');return;}
+  state.entries.push(e);persist();
+  ['u','s'].forEach(function(i){document.getElementById(i).value='';});
+  render();
+}
+function del(i){if(!confirm('تحذف اليونت ده؟'))return;state.entries.splice(i,1);persist();render();showLast();}
+function ed(i){state.editing=i;render();}
+function cancelEdit(){state.editing=null;render();}
+function saveEdit(){
+  var i=state.editing; if(i==null)return;
+  var e=state.entries[i];
+  e.u=parseFloat(document.getElementById('eu').value)||0;
+  e.s=parseFloat(document.getElementById('es').value)||0;
+  e.who=document.getElementById('ewho').value;
+  var tv=document.getElementById('et').value;
+  if(tv){var d2=new Date(tv); if(!isNaN(d2.getTime())) e.t=d2.getTime();}
+  state.editing=null;persist();render();showLast();
+}
+function dtLocal(ts){
+  var d=new Date(ts);
+  var p=function(n){return (n<10?'0':'')+n;};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+}
+function egp(sec){return (sec/3600)*state.rate*state.fx;}
+function fmt(n){return Math.round(n).toLocaleString('en-US');}
+function hrs(sec){return (sec/3600).toFixed(2);}
+
+function copySummary(){
+  var me={u:0,s:0},pa={u:0,s:0};
+  state.entries.forEach(function(e){var o=(e.who==='me'?me:pa);o.u+=e.u;o.s+=e.s;});
+  var meE=egp(me.s),paE=egp(pa.s),all=meE+paE;
+  var paShare=paE*state.share/100;
+  var t='ملخص اليونتس\n'
+    +'أنا: '+me.u+' يونت · '+hrs(me.s)+' ساعة · '+fmt(meE)+' ج\n'
+    +'الشريك: '+pa.u+' يونت · '+hrs(pa.s)+' ساعة · '+fmt(paE)+' ج\n'
+    +'الإجمالي: '+fmt(all)+' ج\n'
+    +'نصيب الشريك: '+fmt(paShare)+' ج\n'
+    +'ليك انت: '+fmt(meE+(paE-paShare))+' ج';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){alert('اتنسخ');},function(){prompt('انسخ من هنا:',t);});
+  }else{prompt('انسخ من هنا:',t);}
+}
+function render(){
+  var me={u:0,s:0},pa={u:0,s:0};
+  state.entries.forEach(function(e){var o=(e.who==='me'?me:pa);o.u+=e.u;o.s+=e.s;});
+  var meE=egp(me.s),paE=egp(pa.s),all=meE+paE;
+  var paShare=paE*state.share/100;
+
+  document.getElementById('total').innerHTML=fmt(all)+' <span>ج</span>';
+  document.getElementById('hours').textContent=hrs(me.s+pa.s);
+  document.getElementById('units').textContent=me.u+pa.u;
+
+  document.getElementById('me_amt').textContent=fmt(meE)+' ج';
+  document.getElementById('me_meta').textContent=me.u+' يونت · '+hrs(me.s)+' ساعة';
+  document.getElementById('pa_amt').textContent=fmt(paE)+' ج';
+  document.getElementById('pa_meta').textContent=pa.u+' يونت · '+hrs(pa.s)+' ساعة';
+
+  document.getElementById('pa_share').textContent=fmt(paShare)+' ج';
+  document.getElementById('me_net').textContent=fmt(meE+(paE-paShare))+' ج';
+  document.getElementById('note').textContent='شغلك ليك ١٠٠٪، وشغل الشريك بياخد منه '+state.share+'٪ بس. الحساب على '+state.rate+'$ للساعة و'+state.fx+' ج للدولار.';
+  document.getElementById('sub').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+
+  var todayKey=new Date().toDateString();
+  var tm={u:0,s:0},tp={u:0,s:0};
+  state.entries.forEach(function(e){
+    if(new Date(e.t).toDateString()===todayKey){var o=(e.who==='me'?tm:tp);o.u+=e.u;o.s+=e.s;}
+  });
+  document.getElementById('td_me').textContent=tm.u+' يونت · '+fmt(egp(tm.s))+' ج';
+  document.getElementById('td_pa').textContent=tp.u+' يونت · '+fmt(egp(tp.s))+' ج';
+  document.getElementById('td_all').textContent=fmt(egp(tm.s+tp.s))+' ج';
+
+  var html='',lastDay='';
+  var arr=state.entries.map(function(e,i){return {e:e,i:i};}).reverse();
+  arr.forEach(function(o){
+    var e=o.e, d=new Date(e.t);
+    var day=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'short'});
+    if(day!==lastDay){html+='<div class="day">'+day+'</div>';lastDay=day;}
+    if(state.editing===o.i){
+      html+='<div class="entry '+(e.who==='pa'?'pa':'')+'"><div class="bar"></div><div class="body">'
+        +'<div class="f2"><div><label>يونتس</label><input id="eu" type="number" inputmode="numeric" value="'+e.u+'"></div>'
+        +'<div><label>ثواني</label><input id="es" type="number" inputmode="numeric" value="'+e.s+'"></div></div>'
+        +'<label>لمين؟</label><select id="ewho"><option value="me"'+(e.who==='me'?' selected':'')+'>أنا</option><option value="pa"'+(e.who==='pa'?' selected':'')+'>الشريك</option></select>'
+        +'<label>التاريخ والوقت</label><input id="et" type="datetime-local" value="'+dtLocal(e.t)+'">'
+        +'<div class="acts" style="margin-top:10px"><button onclick="saveEdit()" style="background:rgba(49,208,125,.18);color:#7ff0b0">حفظ</button><button class="d" onclick="cancelEdit()">إلغاء</button></div>'
+        +'</div></div>';
+    }else{
+      var who=(e.who==='me'?'أنا':'الشريك');
+      var meta=e.u+' يونت · '+hrs(e.s)+' ساعة · '+fmt(egp(e.s))+' ج · '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      html+='<div class="entry '+(e.who==='pa'?'pa':'')+'"><div class="bar"></div><div class="body"><div class="t1">'+who+'</div><div class="t2">'+meta+'</div></div><div class="acts"><button onclick="ed('+o.i+')">تعديل</button><button class="d" onclick="del('+o.i+')">حذف</button></div></div>';
+    }
+  });
+  document.getElementById('list').innerHTML=html||'<div class="empty">لسه مفيش يونتس مسجلة</div>';
+  document.getElementById('logSum').textContent=(me.u+pa.u)+' يونت · '+fmt(all)+' ج';
+}
+load();render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body>
+</html>
